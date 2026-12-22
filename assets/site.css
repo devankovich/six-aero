@@ -1,0 +1,63 @@
+/* Six Aero: shared styles for the contact page. */
+:root{--black:#111213;--red:#c70000;--line:#d9d9d9;--mute:#5a5d61}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--black);font:17px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,60px)}
+h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:24px}
+h3{font-size:18px;font-weight:500;line-height:1.35;margin:0 0 4px}
+p{margin:0 0 16px;max-width:64ch}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.in{width:min(1180px,100% - 40px);margin-inline:auto}
+.hide{display:none!important}
+
+header .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;min-height:92px}
+.logo{display:block;text-decoration:none;font:700 24px "Playfair Display",Georgia,serif}
+.logo img{display:block;max-height:84px;width:auto}
+header nav{display:flex;flex-wrap:wrap;gap:0 22px}
+header nav a{display:block;padding:10px 0;font-size:16px;text-decoration:none;border-bottom:2px solid transparent}
+header nav a:hover,header nav a[aria-current]{border-color:var(--red)}
+.menu{display:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border:2px solid var(--red);background:var(--red);color:#fff;font:500 17px/1.2 Rubik,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#a30000;border-color:#a30000}
+.btn.alt{background:transparent;color:inherit;border-color:currentColor}
+.btn.alt:hover{background:var(--black);color:#fff;border-color:var(--black)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+
+.band{padding-block:72px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:18px 0;border-top:1px solid var(--line)}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list p{margin:0;color:var(--mute)}
+
+form{display:grid;gap:18px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+label{display:block;font-weight:500;font-size:16px}
+label small{font-weight:400;font-size:14px;color:var(--mute)}
+input,select,textarea{display:block;width:100%;min-height:48px;margin-top:6px;padding:11px 12px;border:1px solid #85888c;border-radius:0;background:#fff;color:var(--black);font:400 16px/1.4 Rubik,system-ui,sans-serif}
+textarea{min-height:120px;resize:vertical}
+input:user-invalid,select:user-invalid,textarea:user-invalid{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.trap{position:absolute;left:-9999px}
+.note{font-size:15px;color:var(--mute);margin:0}
+.result{margin-top:20px;border:2px solid var(--black);padding:22px;outline:0}
+.result.bad{border-color:var(--red)}
+.result p:last-child,.result .row{margin:0}
+.map{width:100%;height:320px;border:0;background:#eee;margin-top:28px}
+
+footer{background:var(--black);color:#fff;text-align:center;padding:30px 20px;font-size:15px}
+
+@media(max-width:860px){
+  .two{grid-template-columns:minmax(0,1fr)}
+  .band{padding-block:52px}
+  .js .menu{display:block;min-height:44px;padding:8px 14px;border:1px solid var(--black);background:#fff;color:var(--black);font:500 16px Rubik,system-ui,sans-serif}
+  .js header nav{display:none;width:100%;padding-bottom:14px}
+  .js header nav.open{display:block}
+  header nav a{border-bottom:1px solid var(--line);padding:12px 0}
+}
+@media(max-width:480px){.pair{grid-template-columns:minmax(0,1fr)}.row .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
